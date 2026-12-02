@@ -6,7 +6,9 @@ Needs playhound **2.2.8** or newer (plugin API 7). Clip tiles need playhound 2.3
 
 ## Install
 
-For developers: **Settings → Plugins → Load from folder…** and pick this folder (after `npm run build`). It runs `dist/index.js` and reloads when you build again. Or drop `phboard.zip` on that page to install it.
+It's in playhound's plugin store, under **For fun**: **Settings → Plugins → Discover**, find Board game and install it. On playhound before 2.3.3 it isn't listed yet: there, **Add a plugin from GitHub** and give it `whatmekota/phboard`.
+
+Or drop the zip from the [latest release](https://github.com/whatmekota/phboard/releases/latest) on that page. While working on it, **Load from folder…** this folder (after `npm run build`): `manifest.json` points at `dist/index.js`, and a rebuild reloads it.
 
 It asks for five permissions:
 

@@ -2,7 +2,7 @@
 
 ## 0.1.0
 
-For playhound 2.2.8 and newer (plugin API 7). Not in the plugin store yet.
+For playhound 2.2.8 and newer (plugin API 7). The first release, in the plugin store under For fun from playhound 2.3.3.
 
 - **The board**: a winding path of 15–80 tiles, made at random from a seed, with jumps ahead (green arrows) and back (dashed orange). Jumps never land on another jump, so they can't chain or loop, and the finish can always be reached. Each tile has its type's colour and icon; click one to see what it does.
 - **Roll** on the page, in the box over the video, or with **Shift+D** (Alt+Shift+D or Alt+K if that's taken). The die tumbles, the token hops along and glides along a jump. The die goes from 1–2 up to 1–10 (1–6 by default). With **Land exactly on the finish**, a roll past it bounces back.
