@@ -15,7 +15,7 @@ import { clock, h, markup } from './dom'
  */
 export function mountHud(ctx: PluginContext, ctl: Controller, rollKey: () => string | null) {
   return (el: HTMLElement) => {
-    const box = h('div', { 'class': 'phb-hud', 'hidden': true, 'aria-live': 'polite' })
+    const box = h('div', { 'class': 'phboard-hud', 'hidden': true, 'aria-live': 'polite' })
     el.append(box)
     const die = createDie('sm')
     /** A roll from here: the die shows until the token has landed. */
@@ -34,14 +34,14 @@ export function mountHud(ctx: PluginContext, ctl: Controller, rollKey: () => str
     }
 
     function badge(t: ShownType) {
-      const b = h('span', { class: 'phb-badge' })
+      const b = h('span', { class: 'phboard-badge' })
       b.style.setProperty('--hue', META[t].hue)
       b.append(markup(iconSvg(t, 15)))
       return b
     }
 
     function button(text: string, onclick: () => void, go = false, disabled = false) {
-      return h('button', { type: 'button', class: go ? 'phb-hud-go' : '', disabled, onclick }, text)
+      return h('button', { type: 'button', class: go ? 'phboard-hud-go' : '', disabled, onclick }, text)
     }
 
     function draw(full = false) {
@@ -68,26 +68,26 @@ export function mountHud(ctx: PluginContext, ctl: Controller, rollKey: () => str
       const left = ctl.timeLeftMs()
       const clockLine = left !== null ? ` · ${clock(left)} left` : ''
       if (rolling) {
-        kids.push(h('div', { class: 'phb-hud-roll' }, die.el, h('div', { class: 'phb-hud-titles' },
-          h('span', { class: 'phb-hud-kicker' }, `Board game${clockLine}`),
-          h('span', { class: 'phb-hud-name' }, rollNote || 'Rolling…'),
+        kids.push(h('div', { class: 'phboard-hud-roll' }, die.el, h('div', { class: 'phboard-hud-titles' },
+          h('span', { class: 'phboard-hud-kicker' }, `Board game${clockLine}`),
+          h('span', { class: 'phboard-hud-name' }, rollNote || 'Rolling…'),
         )))
       }
       else if (live) {
         const t: ShownType = run.type === 'edge' && !ctl.edgesOn() ? 'rest' : run.type
-        timeEl = h('span', { class: 'phb-hud-time' })
-        kids.push(h('div', { class: 'phb-hud-head' }, badge(t), h('div', { class: 'phb-hud-titles' },
-          h('span', { class: 'phb-hud-kicker' }, `Tile ${run.index}${clockLine}`),
-          h('span', { class: 'phb-hud-name' }, run.title),
+        timeEl = h('span', { class: 'phboard-hud-time' })
+        kids.push(h('div', { class: 'phboard-hud-head' }, badge(t), h('div', { class: 'phboard-hud-titles' },
+          h('span', { class: 'phboard-hud-kicker' }, `Tile ${run.index}${clockLine}`),
+          h('span', { class: 'phboard-hud-name' }, run.title),
         ), timeEl))
-        kids.push(h('div', { class: run.type === 'task' ? 'phb-hud-detail phb-hud-task' : 'phb-hud-detail' }, run.detail))
+        kids.push(h('div', { class: run.type === 'task' ? 'phboard-hud-detail phboard-hud-task' : 'phboard-hud-detail' }, run.detail))
         if (run.extra)
-          kids.push(h('div', { class: 'phb-hud-detail' }, run.extra))
+          kids.push(h('div', { class: 'phboard-hud-detail' }, run.extra))
         barEl = h('span')
-        const bar = h('div', { class: 'phb-bar' }, barEl)
+        const bar = h('div', { class: 'phboard-bar' }, barEl)
         bar.style.setProperty('--hue', META[t].hue)
         kids.push(bar)
-        kids.push(h('div', { class: 'phb-hud-actions' },
+        kids.push(h('div', { class: 'phboard-hud-actions' },
           button(run.type === 'task' ? 'Done' : 'Next', () => ctl.next()),
           button('Board', () => ctl.showBoard()),
         ))
@@ -96,20 +96,20 @@ export function mountHud(ctx: PluginContext, ctl: Controller, rollKey: () => str
         const over = st.phase === 'won' || st.phase === 'timeup'
         const name = st.phase === 'won' ? 'You made it!' : st.phase === 'timeup' ? 'Time\'s up' : st.note ?? (run?.status === 'done' ? 'Tile done: your turn' : 'Your turn')
         const t: ShownType = over ? 'finish' : 'start'
-        kids.push(h('div', { class: 'phb-hud-head' }, badge(t), h('div', { class: 'phb-hud-titles' },
-          h('span', { class: 'phb-hud-kicker' }, `Board game · tile ${st.pos}${clockLine}`),
-          h('span', { class: 'phb-hud-name' }, name),
+        kids.push(h('div', { class: 'phboard-hud-head' }, badge(t), h('div', { class: 'phboard-hud-titles' },
+          h('span', { class: 'phboard-hud-kicker' }, `Board game · tile ${st.pos}${clockLine}`),
+          h('span', { class: 'phboard-hud-name' }, name),
         )))
         if (!over) {
           const kbd = rollKey()
           const label = st.skipNext ? 'Skip this turn' : st.bonus ? 'Roll again' : 'Roll'
-          kids.push(h('div', { class: 'phb-hud-actions' },
+          kids.push(h('div', { class: 'phboard-hud-actions' },
             button(kbd ? `${label} · ${kbd}` : label, () => roll(), true, !canRoll(st) || !!ctl.pending()),
             button('Board', () => ctl.showBoard()),
           ))
         }
         else {
-          kids.push(h('div', { class: 'phb-hud-actions' }, button('Board', () => ctl.showBoard(), true)))
+          kids.push(h('div', { class: 'phboard-hud-actions' }, button('Board', () => ctl.showBoard(), true)))
         }
       }
       box.replaceChildren(...kids)

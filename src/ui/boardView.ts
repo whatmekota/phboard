@@ -30,9 +30,9 @@ export interface BoardScene {
 let uid = 0
 
 export function createBoardView(onPick: (index: number) => void) {
-  const id = `phb${++uid}`
-  const svg = s('svg', { 'class': 'phb-board', 'role': 'img', 'aria-label': 'The board' })
-  const el = h('div', { class: 'phb-board-wrap' })
+  const id = `phboard${++uid}`
+  const svg = s('svg', { 'class': 'phboard-board', 'role': 'img', 'aria-label': 'The board' })
+  const el = h('div', { class: 'phboard-board-wrap' })
   el.append(svg)
   let scene: BoardScene | null = null
   let tokenAt = 0
@@ -78,15 +78,15 @@ export function createBoardView(onPick: (index: number) => void) {
     glyphs.length = 0
     kinds.length = 0
     const defs = s('defs', {},
-      s('marker', { id: `${id}-ahead`, viewBox: '0 0 10 10', refX: 5, refY: 5, markerWidth: 4.2, markerHeight: 4.2, orient: 'auto-start-reverse' }, s('path', { d: 'M0 0L10 5L0 10z', class: 'phb-arrowhead-ahead' })),
-      s('marker', { id: `${id}-back`, viewBox: '0 0 10 10', refX: 5, refY: 5, markerWidth: 4.2, markerHeight: 4.2, orient: 'auto-start-reverse' }, s('path', { d: 'M0 0L10 5L0 10z', class: 'phb-arrowhead-back' })),
+      s('marker', { id: `${id}-ahead`, viewBox: '0 0 10 10', refX: 5, refY: 5, markerWidth: 4.2, markerHeight: 4.2, orient: 'auto-start-reverse' }, s('path', { d: 'M0 0L10 5L0 10z', class: 'phboard-arrowhead-ahead' })),
+      s('marker', { id: `${id}-back`, viewBox: '0 0 10 10', refX: 5, refY: 5, markerWidth: 4.2, markerHeight: 4.2, orient: 'auto-start-reverse' }, s('path', { d: 'M0 0L10 5L0 10z', class: 'phboard-arrowhead-back' })),
     )
     svg.append(defs)
     // The road.
     const pts = layout.cells.slice(0, board.tiles.length).map((_, i) => centre(i))
     const d = pts.map((p, i) => `${i ? 'L' : 'M'}${p.x} ${p.y}`).join(' ')
-    svg.append(s('path', { 'd': d, 'class': 'phb-road', 'stroke-width': 50 }))
-    svg.append(s('path', { 'd': d, 'class': 'phb-road-dots', 'stroke-width': 5, 'stroke-dasharray': '0 20' }))
+    svg.append(s('path', { 'd': d, 'class': 'phboard-road', 'stroke-width': 50 }))
+    svg.append(s('path', { 'd': d, 'class': 'phboard-road-dots', 'stroke-width': 5, 'stroke-dasharray': '0 20' }))
     // The tiles.
     const tileLayer = s('g')
     board.tiles.forEach((_, i) => {
@@ -95,23 +95,23 @@ export function createBoardView(onPick: (index: number) => void) {
       const meta = META[t]
       const p = centre(i)
       const big = t === 'start' || t === 'finish'
-      const g = s('g', { 'class': 'phb-tile', 'transform': `translate(${p.x} ${p.y})`, 'style': `--hue: ${meta.hue}`, 'data-i': i, 'tabindex': -1 })
+      const g = s('g', { 'class': 'phboard-tile', 'transform': `translate(${p.x} ${p.y})`, 'style': `--hue: ${meta.hue}`, 'data-i': i, 'tabindex': -1 })
       if (big)
         g.setAttribute('data-big', '')
       g.append(s('title'))
       g.querySelector('title')!.textContent = scene!.tip(i)
-      g.append(s('rect', { x: -TILE / 2, y: -TILE / 2, width: TILE, height: TILE, rx: 19, class: 'phb-tile-box' }))
+      g.append(s('rect', { x: -TILE / 2, y: -TILE / 2, width: TILE, height: TILE, rx: 19, class: 'phboard-tile-box' }))
       g.addEventListener('click', () => onPick(i))
       tileLayer.append(g)
       tiles.push(g)
       // The icon and number go in a layer above the jump arrows, so an arrow never hides them.
-      const glyph = s('g', { 'class': 'phb-glyph', 'transform': `translate(${p.x} ${p.y})`, 'style': `--hue: ${meta.hue}` })
+      const glyph = s('g', { 'class': 'phboard-glyph', 'transform': `translate(${p.x} ${p.y})`, 'style': `--hue: ${meta.hue}` })
       if (big)
         glyph.setAttribute('data-big', '')
-      const icon = s('svg', { 'x': -15, 'y': big ? -27 : -24, 'width': 30, 'height': 30, 'viewBox': '0 0 16 16', 'fill': 'none', 'stroke': 'currentColor', 'stroke-width': 1.5, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'class': 'phb-tile-icon' })
+      const icon = s('svg', { 'x': -15, 'y': big ? -27 : -24, 'width': 30, 'height': 30, 'viewBox': '0 0 16 16', 'fill': 'none', 'stroke': 'currentColor', 'stroke-width': 1.5, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'class': 'phboard-tile-icon' })
       icon.innerHTML = meta.icon
       glyph.append(icon)
-      const label = s('text', { y: big ? 25 : 27, class: 'phb-tile-num' })
+      const label = s('text', { y: big ? 25 : 27, class: 'phboard-tile-num' })
       label.textContent = big ? meta.name : String(i)
       glyph.append(label)
       glyphs.push(glyph)
@@ -135,20 +135,20 @@ export function createBoardView(onPick: (index: number) => void) {
         y: (1 - t0) * (1 - t1) * q.a.y + ((1 - t0) * t1 + t0 * (1 - t1)) * q.p1.y + t0 * t1 * q.b.y,
       }
       const path = `M${a.x} ${a.y} Q${c1.x} ${c1.y} ${b.x} ${b.y}`
-      jumpLayer.append(s('path', { d: path, class: 'phb-jump-halo' }))
-      jumpLayer.append(s('path', { 'd': path, 'class': 'phb-jump', 'data-dir': dir, 'marker-end': `url(#${id}-${dir})` }))
+      jumpLayer.append(s('path', { d: path, class: 'phboard-jump-halo' }))
+      jumpLayer.append(s('path', { 'd': path, 'class': 'phboard-jump', 'data-dir': dir, 'marker-end': `url(#${id}-${dir})` }))
     })
     svg.append(jumpLayer)
     svg.append(s('g', {}, ...glyphs))
     // Where the token is: a ring, and the token.
-    ring = s('rect', { x: -TILE / 2 - 4, y: -TILE / 2 - 4, width: TILE + 8, height: TILE + 8, rx: 22, class: 'phb-here-ring' })
+    ring = s('rect', { x: -TILE / 2 - 4, y: -TILE / 2 - 4, width: TILE + 8, height: TILE + 8, rx: 22, class: 'phboard-here-ring' })
     const ringG = s('g', {}, ring)
     svg.append(ringG)
-    token = s('g', { class: 'phb-token' },
-      s('g', { class: 'phb-token-body' },
-        s('ellipse', { cx: 0, cy: 17, rx: 15, ry: 5, class: 'phb-token-shadow' }),
-        s('path', { d: 'M-12 15 L-6 -2 L6 -2 L12 15 Z', class: 'phb-token-base', 'stroke-linejoin': 'round' }),
-        s('circle', { cx: 0, cy: -10, r: 11, class: 'phb-token-head' }),
+    token = s('g', { class: 'phboard-token' },
+      s('g', { class: 'phboard-token-body' },
+        s('ellipse', { cx: 0, cy: 17, rx: 15, ry: 5, class: 'phboard-token-shadow' }),
+        s('path', { d: 'M-12 15 L-6 -2 L6 -2 L12 15 Z', class: 'phboard-token-base', 'stroke-linejoin': 'round' }),
+        s('circle', { cx: 0, cy: -10, r: 11, class: 'phboard-token-head' }),
       ),
     )
     svg.append(token)
@@ -211,7 +211,7 @@ export function createBoardView(onPick: (index: number) => void) {
             kinds[i] = t
             g.setAttribute('style', `--hue: ${META[t].hue}`)
             glyphs[i]?.setAttribute('style', `--hue: ${META[t].hue}`)
-            const icon = glyphs[i]?.querySelector('.phb-tile-icon')
+            const icon = glyphs[i]?.querySelector('.phboard-tile-icon')
             if (icon)
               icon.innerHTML = META[t].icon
           }

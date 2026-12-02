@@ -17,8 +17,8 @@ const PIPS: Record<number, number[]> = {
 
 export function createDie(size: 'md' | 'sm' = 'md') {
   const spots = Array.from({ length: 9 }, () => h('i'))
-  const num = h('span', { class: 'phb-die-num' })
-  const el = h('div', { 'class': 'phb-die', 'data-size': size, 'role': 'img', 'aria-label': 'The die' }, ...spots, num)
+  const num = h('span', { class: 'phboard-die-num' })
+  const el = h('div', { 'class': 'phboard-die', 'data-size': size, 'role': 'img', 'aria-label': 'The die' }, ...spots, num)
   let timer: ReturnType<typeof setInterval> | undefined
   let done: ReturnType<typeof setTimeout> | undefined
 

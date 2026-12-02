@@ -64,13 +64,13 @@ export function fillRange(el: HTMLInputElement) {
 
 /** An on/off setting: its words, then a switch. */
 export function check(on: boolean, label: string, onchange: (v: boolean) => void, title?: string) {
-  return h('label', { class: 'phb-check', title }, h('span', {}, label), h('input', { 'type': 'checkbox', 'role': 'switch', 'class': 'phb-switch', 'checked': on, 'aria-checked': String(on), 'onchange': (e: Event) => onchange((e.target as HTMLInputElement).checked) }))
+  return h('label', { class: 'phboard-check', title }, h('span', {}, label), h('input', { 'type': 'checkbox', 'role': 'switch', 'class': 'phboard-switch', 'checked': on, 'aria-checked': String(on), 'onchange': (e: Event) => onchange((e.target as HTMLInputElement).checked) }))
 }
 
 /** A row of buttons, one pressed. */
 export function segmented<T extends string>(value: T, options: { value: T, label: string, title?: string }[], onPick: (v: T) => void, label: string): HTMLElement {
-  return h('div', { 'class': 'phb-seg', 'role': 'radiogroup', 'aria-label': label }, ...options.map(o =>
-    h('button', { 'type': 'button', 'role': 'radio', 'aria-checked': String(o.value === value), 'class': o.value === value ? 'phb-on' : '', 'title': o.title, 'onclick': () => onPick(o.value) }, o.label)))
+  return h('div', { 'class': 'phboard-seg', 'role': 'radiogroup', 'aria-label': label }, ...options.map(o =>
+    h('button', { 'type': 'button', 'role': 'radio', 'aria-checked': String(o.value === value), 'class': o.value === value ? 'phboard-on' : '', 'title': o.title, 'onclick': () => onPick(o.value) }, o.label)))
 }
 
 /** A labelled slider with its value shown; `commit` when let go, `show` while dragging. */
@@ -81,7 +81,7 @@ export function slider(label: string, value: number, lo: number, hi: number, ste
     out.textContent = show(Number(input.value))
   })
   input.addEventListener('change', () => commit(Number(input.value)))
-  return h('label', { class: 'phb-field' }, h('span', { class: 'phb-label' }, h('span', {}, label), out), input, hint ? h('span', { class: 'phb-hint' }, hint) : null)
+  return h('label', { class: 'phboard-field' }, h('span', { class: 'phboard-label' }, h('span', {}, label), out), input, hint ? h('span', { class: 'phboard-hint' }, hint) : null)
 }
 
 /**
@@ -96,16 +96,16 @@ export function sureButton(text: string, cls: string, needsAsking: () => boolean
       clearTimeout(armed)
       armed = undefined
       b.textContent = text
-      b.classList.remove('phb-sure')
+      b.classList.remove('phboard-sure')
       run()
       return
     }
     b.textContent = 'Sure? Your game ends'
-    b.classList.add('phb-sure')
+    b.classList.add('phboard-sure')
     armed = setTimeout(() => {
       armed = undefined
       b.textContent = text
-      b.classList.remove('phb-sure')
+      b.classList.remove('phboard-sure')
     }, 3000)
   })
   return b
