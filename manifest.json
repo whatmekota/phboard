@@ -1,0 +1,31 @@
+{
+  "id": "phboard",
+  "name": "Board game",
+  "version": "0.1.0",
+  "description": "A board game over your library: roll the die, move along a random winding path, and every tile does something in playhound.",
+  "icon": "icon.svg",
+  "author": "whatmekota",
+  "main": "dist/index.js",
+  "api": 7,
+  "minPlayhound": "2.2.8",
+  "permissions": [
+    "library",
+    "playback",
+    "player",
+    "stage",
+    "session"
+  ],
+  "longDescription": "A board game made from your own library.\n\n- **Roll and move** along a winding path of tiles, made at random from a seed. Each tile does something: a **video** from your pool for a while, one of your saved **clips** (playhound 2.3.2), a video at another **speed**, the **intensity** turned up or down (never past your limit for plugins), a **rest**, a **task** from your own list with a countdown, a **jump** ahead or back, **roll again** or **skip a turn**.\n- **Three modes**: Classic (reach the finish), Endless (the finish leads to a fresh board, lap after lap) and Timed (how far you get in the time).\n- **Make it yours**: the board's length and jumps, the die from 1–2 to 1–10, landing exactly on the finish or bouncing back, each tile type on or off with how often it comes up and its own settings, and which videos the tiles pick from (tags, a playlist, starred, how hard the script goes).\n- **Surprise me** shuffles the board, the die and the tile mix and deals a new board. Every board has a short code to play it again or share it; save the boards you like.\n- While a tile's video plays, a small box over it shows the tile, the time left and **Roll**, so you can keep playing from the player.\n- Achievements of its own, in Stats.\n\nYour game is kept when you close the page or playhound.",
+  "category": "fun",
+  "keywords": [
+    "board game",
+    "dice",
+    "game",
+    "random",
+    "tiles",
+    "tasks",
+    "challenge",
+    "fun",
+    "achievements"
+  ]
+}

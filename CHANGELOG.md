@@ -1,0 +1,17 @@
+# Changelog
+
+## 0.1.0
+
+For playhound 2.2.8 and newer (plugin API 7). Not in the plugin store yet.
+
+- **The board**: a winding path of 15–80 tiles, made at random from a seed, with jumps ahead (green arrows) and back (dashed orange). Jumps never land on another jump, so they can't chain or loop, and the finish can always be reached. Each tile has its type's colour and icon; click one to see what it does.
+- **Roll** on the page, in the box over the video, or with **Shift+D** (Alt+Shift+D or Alt+K if that's taken). The die tumbles, the token hops along and glides along a jump. The die goes from 1–2 up to 1–10 (1–6 by default). With **Land exactly on the finish**, a roll past it bounces back.
+- **Tiles**: Video (a random stretch of a video from your pool, or until it ends), Clip (one of your saved clips, or one from a clip list; playhound 2.3.2, only when you have clips), Speed, Intensity (never past your limit for plugins), Rest, Task (from your own list, with a countdown), Jump ahead and back, Roll again, Skip a turn. Each on or off, with how often it comes up and its own settings.
+- **Video pool**: only with a script, only starred, tags in and out, a playlist, how hard the script goes. Falls back to the whole library, with a notice, when nothing matches.
+- **Modes**: Classic, Endless (the finish leads to a fresh board, counting laps) and Timed (how far you get in 3–60 min).
+- **The box over the video** while a tile plays: the tile, the time left, Next, Board, and Roll once it's done. Back to the board after a tile, or stay on the player (a setting).
+- **Board codes**: every board has a short code to copy, share and play again. **Saved boards** keep a board's tiles and your settings. **Surprise me** shuffles the board, the die and the tile mix within sensible ranges and makes a new board.
+- The game is saved as you go and waits for you after playhound closes. The Timed clock pauses while playhound is closed and on panic.
+- On a phone the die and Roll stay at the bottom of the page, and the button finishes a rest or task without scrolling.
+- 11 achievements, two of them hidden.
+- The plugin contract (`src/types.ts`) is playhound's API 10 copy. Clips (API 9) are feature-detected.
