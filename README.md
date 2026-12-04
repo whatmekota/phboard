@@ -2,7 +2,7 @@
 
 **18+ only.** A board game made from your [playhound](https://github.com/whatmekota/playhound) library. Roll the die and move along a winding path of tiles, made at random. Every tile does something in playhound: a video from your pool for a while, a change of speed or intensity, a rest, a task with a countdown, a jump ahead or back.
 
-Needs playhound **2.2.8** or newer (plugin API 7). Clip tiles need playhound 2.3.2 (API 9).
+Needs playhound **2.3.4** or newer (plugin API 11). Version 0.1.0 runs on playhound 2.2.8 to 2.3.3.
 
 ## Install
 

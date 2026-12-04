@@ -12,8 +12,9 @@ import { mountPage } from './ui/page'
  * Reach the finish to win, or keep lapping new boards (Endless), or see how
  * far you get against the clock (Timed).
  *
- * Plugin API 7 (playhound 2.2.8). Clip tiles use library.clips (API 9,
- * playhound 2.3.2) when it's there; Edge tiles exist only when
+ * Plugin API 11 (playhound 2.3.4), so Intensity tiles may take the knob past
+ * 100%, as far as the user's limit for plugins. Clip tiles use library.clips
+ * (API 9) when it's there; Edge tiles exist only when
  * session.edgeState().enabled (API 10) says edges are on, and only once
  * switched on in the settings. Without either, those tiles are simply left out.
  */

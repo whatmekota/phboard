@@ -1,13 +1,13 @@
 {
   "id": "phboard",
   "name": "Board game",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "A board game over your library: roll the die, move along a random winding path, and every tile does something in playhound.",
   "icon": "icon.svg",
   "author": "whatmekota",
   "main": "dist/index.js",
-  "api": 7,
-  "minPlayhound": "2.2.8",
+  "api": 11,
+  "minPlayhound": "2.3.4",
   "permissions": [
     "library",
     "playback",

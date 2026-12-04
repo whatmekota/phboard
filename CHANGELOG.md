@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.1
+
+For playhound 2.3.4 and newer (plugin API 11).
+
+- **Intensity tiles go past 100%**, up to your limit for plugins, which goes to 200% from playhound 2.3.4 (Settings → Plugins, still 80% until you raise it). Past 100% the strokes stretch, as with your own knob.
+- The plugin contract (`src/types.ts`) is playhound's API 11 copy.
+
 ## 0.1.0
 
 For playhound 2.2.8 and newer (plugin API 7). The first release, in the plugin store under For fun from playhound 2.3.3.
