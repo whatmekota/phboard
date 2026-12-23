@@ -218,8 +218,10 @@ export const CSS = `
 .phboard-empty { font-size: 12.5px; color: var(--dimmer); }
 
 /* ── The box over the video (an overlay: click-through but for its buttons) ── */
-.phboard-hud { position: absolute; top: calc(var(--ph-controls-top, 0px) + 12px); left: 12px; width: min(330px, calc(100% - 24px)); padding: 10px 12px; border-radius: 12px; background: rgba(14, 14, 18, .84); color: #f4f4f6; box-shadow: 0 10px 30px -10px rgba(0,0,0,.6), 0 0 0 1px rgba(255,255,255,.08); font: 13px/1.4 system-ui, sans-serif; display: flex; flex-direction: column; gap: 7px; transition: opacity .25s, transform .25s; }
+.phboard-hud { position: absolute; top: calc(var(--ph-controls-top, 0px) + 12px); left: 12px; width: min(330px, calc(100% - 24px)); padding: 10px 12px; border-radius: 12px; background: rgba(14, 14, 18, .84); color: #f4f4f6; box-shadow: 0 10px 30px -10px rgba(0,0,0,.6), 0 0 0 1px rgba(255,255,255,.08); font: 13px/1.4 system-ui, sans-serif; display: flex; flex-direction: column; gap: 7px; opacity: 0; transform: translateY(-6px); transition: opacity .25s ease, transform .25s ease; }
+.phboard-hud.phboard-hud-on { opacity: 1; transform: none; }
 .phboard-hud[hidden] { display: none; }
+.phboard-hud:not(.phboard-hud-on) button { pointer-events: none; }
 .phboard-hud-head { display: flex; align-items: center; gap: 9px; min-width: 0; }
 .phboard-hud .phboard-badge { width: 28px; height: 28px; border-radius: 8px; background: color-mix(in srgb, var(--hue) 30%, #15151b); color: color-mix(in srgb, var(--hue) 70%, #fff); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--hue) 70%, transparent); }
 .phboard-hud-titles { flex: 1; min-width: 0; display: flex; flex-direction: column; }
@@ -230,10 +232,13 @@ export const CSS = `
 .phboard-hud-task { font-size: 14px; font-weight: 600; white-space: normal; color: #fff; }
 .phboard-hud .phboard-bar { height: 4px; background: rgba(255,255,255,.14); }
 .phboard-hud-actions { display: flex; gap: 6px; }
-.phboard-hud-actions button { pointer-events: auto; flex: 1; height: 30px; border-radius: 8px; border: 1px solid rgba(255,255,255,.16); background: rgba(255,255,255,.08); color: #fff; font: 600 12.5px system-ui, sans-serif; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
-.phboard-hud-actions button:hover { background: rgba(255,255,255,.16); }
+.phboard-hud-actions button { pointer-events: auto; flex: 1; height: 30px; border-radius: 8px; border: 1px solid rgba(255,255,255,.16); background: rgba(255,255,255,.08); color: #fff; font: 600 12.5px system-ui, sans-serif; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; transition: background-color .15s, transform .15s; }
+.phboard-hud-actions button:hover:where(:enabled) { background: rgba(255,255,255,.16); }
+.phboard-hud-actions button:active:where(:enabled) { transform: scale(.97); }
+.phboard-hud-actions button:focus-visible { outline: 2px solid #fff; outline-offset: 1px; }
 .phboard-hud-actions button.phboard-hud-go { background: var(--accent); border-color: transparent; color: var(--accent-contrast, #fff); }
 .phboard-hud-actions button:disabled { opacity: .5; cursor: default; }
+@media (prefers-reduced-motion: reduce) { .phboard-hud, .phboard-hud-actions button { transition: none; } }
 .phboard-hud-roll { display: flex; align-items: center; gap: 10px; }
 .phboard-hud .phboard-die { box-shadow: inset 0 -3px 0 rgba(0,0,0,.12), 0 0 0 1px rgba(0,0,0,.08); }
 @media (max-width: 520px) { .phboard-hud { left: 8px; top: calc(var(--ph-controls-top, 0px) + 8px); width: min(280px, calc(100% - 16px)); padding: 8px 10px; gap: 5px; } .phboard-hud-time { font-size: 15px; } }

@@ -7,6 +7,9 @@ import { iconSvg, META } from '../tiles'
 import { createDie } from './die'
 import { clock, h, markup } from './dom'
 
+/** The fade out, ms (style.ts has the same), and a little over. */
+const HIDE_MS = 280
+
 /**
  * The small box over the video while a tile's video is loaded: the tile,
  * what it drew, the time left and Next; once it's over, Roll (the die
@@ -25,6 +28,32 @@ export function mountHud(ctx: PluginContext, ctl: Controller, rollKey: () => str
     let timeEl: HTMLElement | null = null
     let barEl: HTMLElement | null = null
     let hideTimer: ReturnType<typeof setTimeout> | undefined
+    let shown = false
+    let goneTimer: ReturnType<typeof setTimeout> | undefined
+
+    /**
+     * In or out. The box is out of the tree while hidden (nothing over the
+     * video); a class on top of that carries the fade and the small slide,
+     * which a bare `hidden` never played.
+     */
+    function show(on: boolean) {
+      if (on === shown)
+        return
+      shown = on
+      clearTimeout(goneTimer)
+      if (on) {
+        box.hidden = false
+        // The starting look has to be seen once before the class changes it.
+        void box.offsetWidth
+        box.classList.add('phboard-hud-on')
+      }
+      else {
+        box.classList.remove('phboard-hud-on')
+        goneTimer = setTimeout(() => {
+          box.hidden = true
+        }, HIDE_MS)
+      }
+    }
 
     function visible(): boolean {
       if (!ctl.cfg().hud || !ctl.state())
@@ -47,11 +76,10 @@ export function mountHud(ctx: PluginContext, ctl: Controller, rollKey: () => str
     function draw(full = false) {
       const st = ctl.state()
       if (!visible() || !st) {
-        box.hidden = true
+        show(false)
         key = ''
         return
       }
-      box.hidden = false
       const run = ctl.run()
       const live = run && run.status !== 'done'
       const rolling = Date.now() < rollingUntil
@@ -115,6 +143,7 @@ export function mountHud(ctx: PluginContext, ctl: Controller, rollKey: () => str
       box.replaceChildren(...kids)
       if (live)
         setTime()
+      show(true)
     }
 
     function setTime() {
@@ -172,6 +201,7 @@ export function mountHud(ctx: PluginContext, ctl: Controller, rollKey: () => str
       unsub()
       offPlayer()
       clearTimeout(hideTimer)
+      clearTimeout(goneTimer)
       die.dispose()
       box.remove()
     }

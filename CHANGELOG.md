@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.2
+
+- **The box over the video** fades and slides in and out, where it used to pop; its buttons show the keyboard focus (they had no ring at all) and answer a press.
+
 ## 0.1.1
 
 For playhound 2.3.4 and newer (plugin API 11).
