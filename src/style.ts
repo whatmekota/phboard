@@ -1,7 +1,8 @@
 /**
  * The page and the box over the video, on playhound's theme variables as
- * its own views are drawn: raised cards on the panel background, a
- * segmented control, switches and thin filled sliders. Tile colours are the
+ * its own views are drawn: raised cards on the panel background and thin
+ * filled sliders; the buttons, inputs, switches and segmented control are
+ * playhound's kit classes (kit.ts). Tile colours are the
  * same in every theme; their fills are mixed into the theme's card colour so
  * they sit right in light and dark. Every variable has a fallback.
  */
@@ -37,7 +38,7 @@ export const CSS = `
 .phboard h2 { margin: 0; font-size: 13.5px; font-weight: 600; letter-spacing: -.005em; }
 .phboard h3 { margin: 0; font-size: 10.5px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--dimmer); }
 .phboard svg { flex: none; }
-.phboard :is(button, input, select, summary):focus-visible { outline: 2px solid color-mix(in srgb, var(--accent) 60%, transparent); outline-offset: 1px; }
+.phboard :is(button, input, select, summary):not(.ph-input):focus-visible { outline: 2px solid color-mix(in srgb, var(--accent) 60%, transparent); outline-offset: 1px; }
 
 /* ── Header ── */
 .phboard-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; padding: 10px 16px; border-bottom: 1px solid var(--line); flex: none; }
@@ -154,23 +155,21 @@ export const CSS = `
 .phboard-count b { font-size: 22px; font-weight: 700; letter-spacing: -.02em; }
 .phboard-count span { font-size: 12px; color: var(--muted); }
 .phboard-tc-actions { display: flex; flex-wrap: wrap; gap: 6px; }
-.phboard-tc-actions > .phboard-btn { flex: 1 1 auto; }
+.phboard-tc-actions > .ph-btn { flex: 1 1 auto; }
 .phboard-result { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; padding: 6px 0 2px; }
 .phboard-result-icon { width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; color: #1c1300; background: radial-gradient(circle at 35% 30%, #ffe79a, #e3b341); box-shadow: 0 8px 22px -8px #e3b341; }
 .phboard-result h2 { font-size: 18px; }
 .phboard-result p { color: var(--muted); }
 
-/* ── Controls (as playhound's) ── */
+/* ── Controls: the buttons, inputs, switches and segmented rows are playhound's own (the kit's ph- classes, kit.ts); what is here is this page's layout around them, and the slider, which the kit has none of ── */
 .phboard-row { display: flex; gap: 6px; align-items: center; }
-.phboard-row > .phboard-input { flex: 1; min-width: 0; }
+.phboard-row > .ph-input { flex: 1; min-width: 0; }
 .phboard-field { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
 .phboard-label { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; font-weight: 500; color: var(--muted); }
 .phboard-label b { color: var(--fg); font-weight: 600; font-variant-numeric: tabular-nums; }
 .phboard-hint { font-size: 11.5px; line-height: 1.4; color: var(--dimmer); }
-.phboard-input { height: 32px; padding: 0 10px; border-radius: var(--r-md); border: 1px solid var(--line-strong); background: var(--s900); color: var(--fg); font: inherit; min-width: 0; width: 100%; transition: border-color .15s, box-shadow .15s; }
-.phboard-input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--soft); }
-.phboard-input.phboard-mono { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; text-transform: uppercase; letter-spacing: .06em; }
-.phboard-input[aria-invalid=true] { border-color: var(--danger-c); }
+.ph-input.phboard-mono { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; text-transform: uppercase; letter-spacing: .06em; }
+.ph-input[aria-invalid=true] { border-color: var(--danger-c); }
 .phboard input[type=range] { -webkit-appearance: none; appearance: none; background: transparent; height: 16px; margin: 0; cursor: pointer; min-width: 0; width: 100%; }
 .phboard input[type=range]::-webkit-slider-runnable-track { height: 4px; border-radius: 999px; background: linear-gradient(to right, var(--accent) 0%, var(--accent) var(--pct, 0%), var(--s700) var(--pct, 0%), var(--s700) 100%); }
 .phboard input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 14px; height: 14px; margin-top: -5px; border-radius: 50%; background: var(--surface-50, #f8f8fa); box-shadow: 0 0 0 1px rgba(0,0,0,.15), var(--sh-sm); transition: transform .12s var(--ease); }
@@ -181,26 +180,10 @@ export const CSS = `
 .phboard input[type=range]::-moz-range-progress { height: 4px; border-radius: 999px; background: var(--accent); }
 .phboard input[type=range]::-moz-range-thumb { width: 14px; height: 14px; border: 0; border-radius: 50%; background: var(--surface-50, #f8f8fa); }
 .phboard-check { display: flex; gap: 12px; align-items: center; justify-content: space-between; cursor: pointer; font-size: 13px; min-width: 0; }
-.phboard input[type=checkbox].phboard-switch { -webkit-appearance: none; appearance: none; position: relative; flex: none; width: 28px; min-width: 28px; height: 16px; margin: 0; padding: 0; border: 0; border-radius: 999px; background: var(--s600); cursor: pointer; transition: background-color .2s; }
-.phboard input[type=checkbox].phboard-switch::before { content: ''; position: absolute; top: 2px; left: 2px; width: 12px; height: 12px; border-radius: 50%; background: #fff; box-shadow: var(--sh-sm); transition: transform .25s var(--ease-spring, cubic-bezier(.34, 1.56, .64, 1)); }
-.phboard input[type=checkbox].phboard-switch:checked { background: var(--accent); }
-.phboard input[type=checkbox].phboard-switch:checked::before { transform: translateX(12px); }
-.phboard-seg { display: inline-flex; flex-wrap: wrap; gap: 2px; padding: 2px; border-radius: var(--r-md); background: color-mix(in srgb, var(--bg-base, #08080a) 60%, transparent); box-shadow: inset 0 0 0 1px var(--line); max-width: 100%; align-self: flex-start; }
-.phboard-seg button { flex: 1 0 auto; height: 26px; padding: 0 11px; border: 0; border-radius: calc(var(--r-md) - 2px); background: none; color: var(--muted); font: inherit; font-size: 12.5px; font-weight: 500; cursor: pointer; white-space: nowrap; transition: color .15s, background-color .2s, box-shadow .2s; }
-.phboard-seg button:hover:not(.phboard-on) { color: var(--fg); }
-.phboard-seg button.phboard-on { background: var(--s700); color: var(--fg); box-shadow: var(--sh-sm); }
+.phboard-seg { flex-wrap: wrap; max-width: 100%; align-self: flex-start; }
+.phboard-seg > button { flex: 1 0 auto; }
 .phboard-grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px; }
-.phboard-btn { height: 32px; padding: 0 12px; border-radius: var(--r-md); border: 1px solid var(--line-strong); background: var(--s800); color: var(--fg); font: inherit; font-size: 12.5px; font-weight: 500; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; white-space: nowrap; transition: background-color .15s, color .15s, transform .15s, box-shadow .15s, filter .15s; }
-.phboard-btn:hover:not(:disabled) { background: var(--s700); }
-.phboard-btn:active:not(:disabled) { transform: scale(.97); }
-.phboard-btn:disabled { opacity: .45; cursor: default; }
-.phboard-btn.phboard-sure { color: var(--warn-c); border-color: color-mix(in srgb, var(--warn-c) 50%, transparent); }
-.phboard-small { height: 26px; padding: 0 9px; font-size: 12px; border-radius: var(--r-sm); }
-.phboard-primary { background: var(--accent) !important; border-color: transparent; color: var(--accent-contrast, #fff) !important; box-shadow: 0 1px 0 rgba(255,255,255,.18) inset, 0 6px 16px -6px var(--accent); }
-.phboard-primary:hover:not(:disabled) { filter: brightness(1.1); }
-.phboard-ghost { background: none; border-color: transparent; color: var(--muted); }
-.phboard-ghost:hover:not(:disabled) { background: var(--hover); color: var(--fg); }
-.phboard-icon { width: 32px; padding: 0; flex: none; }
+.ph-btn.phboard-sure { color: var(--warn-c); border-color: color-mix(in srgb, var(--warn-c) 50%, transparent); }
 .phboard-link { border: 0; background: none; padding: 0; color: var(--acc); font: inherit; font-size: 12.5px; cursor: pointer; align-self: flex-start; }
 .phboard-link:hover { text-decoration: underline; }
 .phboard-more > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 7px; font-size: 13.5px; font-weight: 600; }

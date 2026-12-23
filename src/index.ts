@@ -1,5 +1,6 @@
 import type { PluginContext } from './types'
 import { createController } from './controller'
+import { withKit } from './kit'
 import { CSS } from './style'
 import { mountHud } from './ui/hud'
 import { mountPage } from './ui/page'
@@ -25,7 +26,7 @@ const ICON = '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke
 const NEW_ICON = '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg>'
 
 export default async function activate(ctx: PluginContext) {
-  ctx.ui.style(CSS)
+  ctx.ui.style(withKit(CSS))
   const ctl = await createController(ctx)
 
   const rollKey = ROLL_KEYS.find(k => ctx.commands.keyFree(k)) ?? null

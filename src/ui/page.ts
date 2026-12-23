@@ -40,7 +40,7 @@ export function mountPage(ctx: PluginContext, ctl: Controller, rollKey: () => st
 
     // ─── Header ──────────────────────────────────────────────────────────────
     const rules = h('div', { class: 'phboard-rules' })
-    const codeBtn = h('button', { type: 'button', class: 'phboard-btn phboard-small phboard-ghost', title: 'The board code: copy it to play this board again, or share it' })
+    const codeBtn = h('button', { type: 'button', class: 'ph-btn is-sm is-ghost', title: 'The board code: copy it to play this board again, or share it' })
     codeBtn.addEventListener('click', () => {
       const st = ctl.state()
       if (!st)
@@ -57,18 +57,18 @@ export function mountPage(ctx: PluginContext, ctl: Controller, rollKey: () => st
       const st = ctl.state()
       return !!st && st.turns > 0 && st.phase !== 'won' && st.phase !== 'timeup'
     }
-    const newBtn = sureButton('New board', 'phboard-btn phboard-small', inGame, () => {
+    const newBtn = sureButton('New board', 'ph-btn is-sm', inGame, () => {
       picked = null
       ctl.newBoard()
     }, 'A new random board from your settings')
     newBtn.prepend(icon(PLUS_ICON))
-    const surpriseBtn = sureButton('Surprise me', 'phboard-btn phboard-small', inGame, () => {
+    const surpriseBtn = sureButton('Surprise me', 'ph-btn is-sm', inGame, () => {
       picked = null
       const code = ctl.surpriseMe()
       ctx.ui.toast(`Surprise board ${code}`, { detail: 'New length, jumps, die and tile mix. Your mode, pool and tasks stay.' })
     }, 'Shuffle the board, the die and the tile mix, and make a new board')
     surpriseBtn.prepend(icon(SHUFFLE_ICON))
-    const gearBtn = h('button', { 'type': 'button', 'class': 'phboard-btn phboard-small phboard-ghost phboard-icon', 'title': 'All settings', 'aria-label': 'All settings', 'onclick': () => ctx.ui.openSettings() })
+    const gearBtn = h('button', { 'type': 'button', 'class': 'ph-btn is-sm is-ghost is-icon', 'title': 'All settings', 'aria-label': 'All settings', 'onclick': () => ctx.ui.openSettings() })
     gearBtn.append(icon(GEAR_ICON))
     const head = h('header', { class: 'phboard-head' },
       h('div', { class: 'phboard-brand' }, h('span', { class: 'phboard-brand-mark' }, icon(DIE_ICON)), h('span', { class: 'phboard-brand-name' }, 'Board game')),
@@ -91,7 +91,7 @@ export function mountPage(ctx: PluginContext, ctl: Controller, rollKey: () => st
     // ─── Play: status, die, Roll ─────────────────────────────────────────────
     const status = h('div', { class: 'phboard-status' })
     const die = createDie('md')
-    const rollBtn = h('button', { type: 'button', class: 'phboard-btn phboard-primary phboard-roll' })
+    const rollBtn = h('button', { type: 'button', class: 'ph-btn is-primary phboard-roll' })
     // On a phone the dock's button does the live tile's action (Done, Next…),
     // so the tile can be finished without scrolling down to its card.
     let dockAction: (() => void) | null = null
@@ -219,7 +219,7 @@ export function mountPage(ctx: PluginContext, ctl: Controller, rollKey: () => st
         const timer = h('span', { 'class': 'phboard-pill phboard-timer', 'data-tone': left < 60_000 ? 'warn' : 'acc' }, h('b', {}, clock(left)), ' left')
         pills.push(timer)
         if (st.phase !== 'won' && st.phase !== 'timeup' && st.turns > 0) {
-          pills.push(h('button', { type: 'button', class: 'phboard-btn phboard-small phboard-ghost', onclick: () => (running ? ctl.pause() : ctl.resume()) }, running ? 'Pause' : 'Resume'))
+          pills.push(h('button', { type: 'button', class: 'ph-btn is-sm is-ghost', onclick: () => (running ? ctl.pause() : ctl.resume()) }, running ? 'Pause' : 'Resume'))
         }
       }
       status.replaceChildren(...pills.filter(Boolean) as HTMLElement[])
@@ -249,11 +249,11 @@ export function mountPage(ctx: PluginContext, ctl: Controller, rollKey: () => st
         dockAction = watch ? () => ctx.ui.showStage('player') : () => ctl.next()
         rollBtn.replaceChildren(action, left !== null ? h('span', { class: 'phboard-kbd' }, clock(left)) : '')
         rollBtn.disabled = false
-        rollBtn.classList.remove('phboard-primary')
+        rollBtn.classList.remove('is-primary')
         note.append(h('b', {}, run.title), run.type === 'task' || run.playsVideo ? ` · ${run.detail}` : '')
       }
       else {
-        rollBtn.classList.add('phboard-primary')
+        rollBtn.classList.add('is-primary')
         rollBtn.replaceChildren(label, key && canRoll(st) && !moving ? h('span', { class: 'phboard-kbd' }, key) : '')
         rollBtn.disabled = !canRoll(st) || moving
         if (st.note && !moving)
@@ -295,8 +295,8 @@ export function mountPage(ctx: PluginContext, ctl: Controller, rollKey: () => st
         ic.append(icon(won ? FLAG_ICON : CLOCK_ICON))
         kids.push(h('div', { class: 'phboard-result' }, ic, h('h2', {}, title), h('p', {}, line)))
         kids.push(h('div', { class: 'phboard-tc-actions' },
-          h('button', { type: 'button', class: 'phboard-btn phboard-primary', onclick: () => ctl.restart() }, 'Same board again'),
-          h('button', { type: 'button', class: 'phboard-btn', onclick: () => ctl.newBoard() }, 'New board'),
+          h('button', { type: 'button', class: 'ph-btn is-primary', onclick: () => ctl.restart() }, 'Same board again'),
+          h('button', { type: 'button', class: 'ph-btn', onclick: () => ctl.newBoard() }, 'New board'),
         ))
         tileCard.replaceChildren(...kids.filter(Boolean) as Node[])
         return
@@ -320,8 +320,8 @@ export function mountPage(ctx: PluginContext, ctl: Controller, rollKey: () => st
         kids.push(countEl, bar)
         const actions = h('div', { class: 'phboard-tc-actions' })
         if (run.playsVideo && ctx.ui.stage() !== 'player')
-          actions.append(h('button', { type: 'button', class: 'phboard-btn', onclick: () => ctx.ui.showStage('player') }, 'Watch'))
-        actions.append(h('button', { type: 'button', class: 'phboard-btn', onclick: () => ctl.next() }, run.type === 'task' ? 'Done' : run.playsVideo ? 'Next' : 'Skip the rest'))
+          actions.append(h('button', { type: 'button', class: 'ph-btn', onclick: () => ctx.ui.showStage('player') }, 'Watch'))
+        actions.append(h('button', { type: 'button', class: 'ph-btn', onclick: () => ctl.next() }, run.type === 'task' ? 'Done' : run.playsVideo ? 'Next' : 'Skip the rest'))
         kids.push(actions)
         tileCard.replaceChildren(...kids.filter(Boolean) as Node[])
         setCount(run.totalMs, run.elapsedMs)
@@ -388,12 +388,12 @@ export function mountPage(ctx: PluginContext, ctl: Controller, rollKey: () => st
         slider('Jumps ahead', c.shape.fwd, 0, 10, 1, n => `${n}`, n => set('jumpsFwd', n)),
         slider('Jumps back', c.shape.back, 0, 10, 1, n => `${n}`, n => set('jumpsBack', n)),
       ))
-      kids.push(sureButton('New board with these', 'phboard-btn', inGame, () => {
+      kids.push(sureButton('New board with these', 'ph-btn', inGame, () => {
         picked = null
         ctl.newBoard()
       }))
-      const codeIn = h('input', { 'class': 'phboard-input phboard-mono', 'placeholder': 'XXXX-XXXX', 'maxlength': 12, 'aria-label': 'A board code', 'spellcheck': 'false', 'autocomplete': 'off' })
-      const go = sureButton('Play', 'phboard-btn', inGame, () => {
+      const codeIn = h('input', { 'class': 'ph-input phboard-mono', 'placeholder': 'XXXX-XXXX', 'maxlength': 12, 'aria-label': 'A board code', 'spellcheck': 'false', 'autocomplete': 'off' })
+      const go = sureButton('Play', 'ph-btn', inGame, () => {
         const code = ctl.fromCode(codeIn.value)
         if (!code) {
           codeIn.setAttribute('aria-invalid', 'true')
@@ -416,7 +416,7 @@ export function mountPage(ctx: PluginContext, ctl: Controller, rollKey: () => st
 
     function drawSaved() {
       const list = ctl.saved()
-      const name = h('input', { 'class': 'phboard-input', 'placeholder': 'Name this board', 'maxlength': 60, 'aria-label': 'Name for the saved board' })
+      const name = h('input', { 'class': 'ph-input', 'placeholder': 'Name this board', 'maxlength': 60, 'aria-label': 'Name for the saved board' })
       const save = () => {
         const b = ctl.saveBoard(name.value)
         if (b)
@@ -428,14 +428,14 @@ export function mountPage(ctx: PluginContext, ctl: Controller, rollKey: () => st
       })
       const rows = list.map(b => h('div', { class: 'phboard-saved-row' },
         h('div', { class: 'phboard-saved-name' }, h('b', {}, b.name), h('span', {}, `${b.code} · ${b.tiles.length} tiles`)),
-        sureButton('Play', 'phboard-btn phboard-small', inGame, () => {
+        sureButton('Play', 'ph-btn is-sm', inGame, () => {
           picked = null
           ctl.loadSaved(b.id)
         }),
-        h('button', { 'type': 'button', 'class': 'phboard-btn phboard-small phboard-ghost', 'aria-label': `Delete ${b.name}`, 'title': 'Delete', 'onclick': () => ctl.deleteSaved(b.id) }, '✕'),
+        h('button', { 'type': 'button', 'class': 'ph-btn is-sm is-ghost', 'aria-label': `Delete ${b.name}`, 'title': 'Delete', 'onclick': () => ctl.deleteSaved(b.id) }, '✕'),
       ))
       savedBody.replaceChildren(
-        h('div', { class: 'phboard-row' }, name, h('button', { type: 'button', class: 'phboard-btn', onclick: save }, 'Save')),
+        h('div', { class: 'phboard-row' }, name, h('button', { type: 'button', class: 'ph-btn', onclick: save }, 'Save')),
         h('p', { class: 'phboard-hint' }, 'A saved board keeps its tiles and your settings, to play it again exactly.'),
         list.length ? h('div', { class: 'phboard-saved' }, ...rows) : h('p', { class: 'phboard-empty' }, 'No saved boards yet.'),
       )

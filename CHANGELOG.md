@@ -4,6 +4,7 @@
 
 - **The box over the video** fades and slides in and out, where it used to pop; its buttons show the keyboard focus (they had no ring at all) and answer a press.
 - The key hint on the Roll button takes its tint from the button's own text colour, so it reads the same in every theme.
+- **Buttons, text boxes, switches and the segmented rows are playhound's own** (its plugin kit), so they follow the app's look as it changes. On a playhound without the kit the plugin brings its own copy. Buttons and inputs are a little lower than before (28 px, as in the app).
 
 ## 0.1.1
 
