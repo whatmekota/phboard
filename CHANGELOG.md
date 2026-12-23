@@ -3,6 +3,7 @@
 ## 0.1.2
 
 - **The box over the video** fades and slides in and out, where it used to pop; its buttons show the keyboard focus (they had no ring at all) and answer a press.
+- The key hint on the Roll button takes its tint from the button's own text colour, so it reads the same in every theme.
 
 ## 0.1.1
 

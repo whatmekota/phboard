@@ -120,7 +120,7 @@ export const CSS = `
 .phboard-note { font-size: 12.5px; color: var(--muted); min-height: 18px; }
 .phboard-note b { color: var(--fg); }
 .phboard-roll { height: 44px; width: 100%; font-size: 15px !important; font-weight: 700 !important; letter-spacing: .01em; }
-.phboard-kbd { font: 500 10.5px ui-monospace, SFMono-Regular, Consolas, monospace; padding: 1px 5px; border-radius: 4px; background: rgba(255,255,255,.18); color: inherit; opacity: .85; }
+.phboard-kbd { font: 500 10.5px ui-monospace, SFMono-Regular, Consolas, monospace; padding: 1px 5px; border-radius: 4px; background: color-mix(in srgb, currentColor 18%, transparent); color: inherit; opacity: .85; }
 .phboard-dock .phboard-rollrow { gap: 12px; }
 .phboard-dock .phboard-status { margin-bottom: 8px; }
 
