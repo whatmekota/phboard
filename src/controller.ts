@@ -120,6 +120,9 @@ export async function createController(ctx: PluginContext) {
     emit()
   }
 
+  /** The board took over from a video in fullscreen. */
+  let wasFullscreen = false
+
   // ─── The tile runner ───────────────────────────────────────────────────────
   const runner = createRunner(ctx, {
     cfg,
@@ -129,6 +132,7 @@ export async function createController(ctx: PluginContext) {
       syncTicker()
       emit()
     },
+    toPlayer: backToFullscreen,
     ended: (run) => {
       if (state && state.phase === 'tile')
         setState(tileDone(state))
@@ -152,10 +156,22 @@ export async function createController(ctx: PluginContext) {
 
   function showBoard() {
     clearTimeout(backTimer)
-    // A fullscreen player would cover the page.
-    if (typeof document !== 'undefined' && document.fullscreenElement)
+    // A fullscreen player would cover the page. The next video goes back to it (playhound 2.6.0).
+    const full = typeof document !== 'undefined' && !!document.fullscreenElement
+    wasFullscreen = ctx.player.isFullscreen?.() ?? full
+    if (wasFullscreen && ctx.player.setFullscreen)
+      void ctx.player.setFullscreen(false).catch(() => {})
+    else if (full)
       void document.exitFullscreen().catch(() => {})
     ctx.ui.openPage()
+  }
+
+  /** The video was in fullscreen when the board came up: so is the next one. */
+  function backToFullscreen() {
+    if (!wasFullscreen)
+      return
+    wasFullscreen = false
+    void ctx.player.setFullscreen?.(true).catch(() => {})
   }
 
   // ─── The ticker: the runner's countdown and the Timed clock ────────────────

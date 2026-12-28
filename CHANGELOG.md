@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.3
+
+- **Fullscreen comes back**: if you were watching in fullscreen when the board came up for your next roll, the next video goes straight back to fullscreen. Needs playhound 2.6.0; older versions work as before.
+
 ## 0.1.2
 
 - **The box over the video** fades and slides in and out, where it used to pop; its buttons show the keyboard focus (they had no ring at all) and answer a press.

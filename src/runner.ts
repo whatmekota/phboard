@@ -52,6 +52,8 @@ export interface RunnerDeps {
   edgesOn: () => boolean
   clipsApi: boolean
   changed: () => void
+  /** The tile's video took the stage from the board. */
+  toPlayer: () => void
   /** A tile ended (any reason): the game goes on. */
   ended: (run: TileRun) => void
 }
@@ -300,8 +302,10 @@ export function createRunner(ctx: PluginContext, deps: RunnerDeps) {
       end('failed')
       return
     }
-    if (cfg.toPlayer && ctx.ui.stage() !== 'player')
+    if (cfg.toPlayer && ctx.ui.stage() !== 'player') {
       ctx.ui.showStage('player')
+      deps.toPlayer()
+    }
     if (!await whenReady(videoId, my)) {
       if (my === token) {
         toast('The video didn\'t load', title, 'error')

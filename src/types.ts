@@ -883,6 +883,10 @@ export interface PluginContext {
     seek: (t: number) => boolean
     /** Set the playback speed (0.1–10, 1 is normal). It is the user's speed: the player shows it and keeps it. */
     setRate: (rate: number) => void
+    /** The video fills the screen (API 20; absent before). */
+    isFullscreen?: () => boolean
+    /** Put the video in fullscreen, or back (API 20; absent before). Resolves whether it is so. */
+    setFullscreen?: (on: boolean) => Promise<boolean>
     /**
      * The player's <video> element itself (API 4), to draw from: a canvas's
      * drawImage, a WebGL texture. Null with nothing loaded, for sound alone
